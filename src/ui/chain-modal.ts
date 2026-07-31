@@ -175,6 +175,7 @@ export class ChainModal extends Modal {
 						tags: [],
 						quality: undefined,
 						useCase: "",
+						info: "",
 						visibility: "private",
 						version: "1.0",
 						body: "",

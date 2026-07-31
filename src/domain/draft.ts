@@ -8,6 +8,8 @@ export interface PromptDraft {
 	tags: string[];
 	quality?: number;
 	useCase: string;
+	/** Free-form usage notes shown on the card and while filling variables. */
+	info: string;
 	visibility: Visibility;
 	version: string;
 	/** Initial body, create mode only (FR-3.3). */
@@ -31,6 +33,7 @@ export function draftToFrontmatter(draft: PromptDraft, typeKey: string): Record<
 	if (draft.excludedPlaceholders.length > 0) fm["excluded_placeholders"] = [...draft.excludedPlaceholders];
 	if (draft.quality !== undefined) fm["quality"] = draft.quality;
 	if (draft.useCase.trim() !== "") fm["use_case"] = draft.useCase.trim();
+	if (draft.info.trim() !== "") fm["info"] = draft.info.trim();
 	fm["visibility"] = draft.visibility;
 	fm["version"] = draft.version.trim() === "" ? "1.0" : draft.version.trim();
 	return fm;

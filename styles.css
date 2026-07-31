@@ -167,6 +167,25 @@
 	overflow-wrap: anywhere;
 }
 
+/* Read-only usage notes: authored line breaks are meaningful, so they survive */
+.promptbox-info__text {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--text-normal);
+	line-height: 1.5;
+}
+
+.promptbox-variable-info {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	line-height: 1.5;
+	border-left: 2px solid var(--background-modifier-border);
+	padding-left: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
 .promptbox-library__empty {
 	color: var(--text-muted);
 	padding: var(--size-4-4);

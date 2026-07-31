@@ -32,6 +32,8 @@ export async function writeClipboard(text: string, label: string): Promise<boole
  * only after the clipboard write actually succeeds, never on cancel or failure.
  * `excludedPlaceholders` names are treated like unresolved placeholders: left
  * verbatim in the copied output, never added to the variable-fill modal.
+ * `info` is the prompt's usage notes, shown read-only above the fields; appended
+ * last so the existing positional order stays untouched.
  */
 export function copyWithVariables(
 	app: App,
@@ -41,6 +43,7 @@ export function copyWithVariables(
 	sourcePath: string,
 	deps: VariableModalDeps,
 	onCopied?: () => void,
+	info?: string,
 ): void {
 	body = stripWrappingCodeFence(body);
 
@@ -67,11 +70,17 @@ export function copyWithVariables(
 					void writeClipboard(assembleBody(body, resolved, contextValues), title).then(afterCopy);
 					return;
 				}
-				new VariableModal(app, userVars, deps, (userValues) => {
-					void writeClipboard(assembleBody(body, resolved, { ...contextValues, ...userValues }), title).then(
-						afterCopy,
-					);
-				}).open();
+				new VariableModal(
+					app,
+					userVars,
+					deps,
+					(userValues) => {
+						void writeClipboard(assembleBody(body, resolved, { ...contextValues, ...userValues }), title).then(
+							afterCopy,
+						);
+					},
+					info,
+				).open();
 			});
 		};
 

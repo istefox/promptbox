@@ -250,6 +250,7 @@ export default class PromptboxPlugin extends Plugin {
 				result.prompt.path,
 				this.variableModalDeps(),
 				onCopied,
+				result.prompt.info,
 			);
 	}
 

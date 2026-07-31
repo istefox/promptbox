@@ -12,6 +12,7 @@ import { ChainWizardModal } from "./chain-wizard-modal";
 import { ConfirmModal } from "./confirm-modal";
 import { copyRaw, copyWithVariables } from "./copy";
 import { ImportModal } from "./import-modal";
+import { InfoModal } from "./info-modal";
 import { LintModal } from "./lint-modal";
 import { openNote } from "./open-note";
 import { PackExportModal } from "./pack-export-modal";
@@ -166,6 +167,9 @@ export class PromptboxLibraryView extends ItemView {
 			header.createSpan({ text: "★".repeat(prompt.quality), cls: "promptbox-item__quality" });
 		}
 		const actions = header.createDiv({ cls: "promptbox-item__actions" });
+		if (prompt.info !== "") {
+			this.addItemAction(actions, "info", "Info", () => new InfoModal(this.app, prompt.title, prompt.info).open());
+		}
 		if (prompt.chain !== undefined) {
 			const canRun = this.canRunChain(prompt);
 			this.addItemAction(actions, "workflow", canRun ? "Run chain" : "Edit chain", () =>
@@ -382,6 +386,7 @@ export class PromptboxLibraryView extends ItemView {
 			prompt.path,
 			this.plugin.variableModalDeps(),
 			() => this.plugin.recordPromptUsage(prompt.path),
+			prompt.info,
 		);
 	}
 

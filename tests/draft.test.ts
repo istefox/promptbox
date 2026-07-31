@@ -8,6 +8,7 @@ const FULL: PromptDraft = {
 	tags: ["code", "review"],
 	quality: 4,
 	useCase: "PR checklist",
+	info: "  {{diff}} wants the full unified diff.  ",
 	visibility: "public",
 	version: "2.1",
 	body: "Check the diff.",
@@ -23,6 +24,7 @@ describe("draftToFrontmatter", () => {
 			tags: ["code", "review"],
 			quality: 4,
 			use_case: "PR checklist",
+			info: "{{diff}} wants the full unified diff.",
 			visibility: "public",
 			version: "2.1",
 			excluded_placeholders: ["CATEGORY"],
@@ -37,6 +39,7 @@ describe("draftToFrontmatter", () => {
 				tags: [],
 				quality: undefined,
 				useCase: "",
+				info: "   ",
 				version: "",
 				excludedPlaceholders: [],
 			},
@@ -48,6 +51,11 @@ describe("draftToFrontmatter", () => {
 			visibility: "public",
 			version: "1.0",
 		});
+	});
+
+	it("keeps a multi-line info value verbatim apart from outer trimming", () => {
+		const fm = draftToFrontmatter({ ...FULL, info: "\nLine one.\nLine two.\n" }, "type");
+		expect(fm["info"]).toBe("Line one.\nLine two.");
 	});
 
 	it("copies the tags array defensively", () => {
