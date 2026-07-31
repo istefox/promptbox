@@ -39,6 +39,7 @@ function draftFrom(mode: PromptModalMode, settings: PromptboxSettings): PromptDr
 			tags: [...p.tags],
 			quality: p.quality,
 			useCase: p.useCase,
+			info: p.info,
 			visibility: p.visibility,
 			version: p.version,
 			body: "",
@@ -52,6 +53,7 @@ function draftFrom(mode: PromptModalMode, settings: PromptboxSettings): PromptDr
 		tags: [],
 		quality: undefined,
 		useCase: "",
+		info: "",
 		visibility: "private",
 		version: "1.0",
 		body: "",
@@ -315,6 +317,17 @@ export class PromptModal extends Modal {
 					scheduleSuggestionsRefresh();
 				});
 			});
+
+		const infoRow = this.fieldRow("help-circle", "Info")
+			.setClass("promptbox-setting--stacked")
+			.setDesc(
+				"Usage notes for this prompt: what the placeholders expect, when to reach for it, gotchas. Shown on the card and while filling variables.",
+			);
+		infoRow.addTextArea((t) => {
+			t.inputEl.rows = 4;
+			t.setPlaceholder("e.g. {{tone}} accepts formal or casual. {{context}} wants a full paragraph, not a sentence.");
+			t.setValue(this.draft.info).onChange((v) => (this.draft.info = v));
+		});
 
 		this.fieldRow("eye", "Visibility")
 			.setDesc("Private stays local. Public is reserved for the phase 2 shared library.")

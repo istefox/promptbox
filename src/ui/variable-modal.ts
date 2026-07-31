@@ -20,6 +20,8 @@ export class VariableModal extends Modal {
 		private readonly variables: PromptVariable[],
 		private readonly deps: VariableModalDeps,
 		private readonly onSubmit: (values: Record<string, string>) => void,
+		/** Prompt usage notes, rendered read-only above the fields; omitted when empty. */
+		private readonly info?: string,
 	) {
 		super(app);
 		for (const v of variables) this.values[v.name] = v.defaultValue;
@@ -41,6 +43,10 @@ export class VariableModal extends Modal {
 		contentEl.empty();
 		contentEl.addClass("promptbox-modal");
 		this.setTitle("Fill prompt variables");
+
+		if (this.info !== undefined && this.info !== "") {
+			contentEl.createDiv({ text: this.info, cls: "promptbox-variable-info" });
+		}
 
 		const variableNames = this.variables.map((v) => v.name);
 		const matches = matchingProfiles(this.deps.profiles, variableNames);

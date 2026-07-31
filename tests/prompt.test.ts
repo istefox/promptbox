@@ -111,6 +111,31 @@ describe("normalizePrompt — tolerance (NFR-8, never throws)", () => {
 	});
 });
 
+describe("info — usage notes", () => {
+	it("reads a value through and keeps it out of custom", () => {
+		const p = normalizePrompt({ title: "t", info: "{{tone}} accepts formal or casual." }, CTX);
+		expect(p.info).toBe("{{tone}} accepts formal or casual.");
+		expect(p.custom).not.toHaveProperty("info");
+	});
+
+	it("preserves internal line breaks, trimming only the outer whitespace", () => {
+		const p = normalizePrompt({ title: "t", info: "\nLine one.\nLine two.\n" }, CTX);
+		expect(p.info).toBe("Line one.\nLine two.");
+	});
+
+	it("defaults to an empty string with no warning when absent", () => {
+		const p = normalizePrompt({ title: "t", type: "task", visibility: "private", version: "1.0", created: "2026-01-01", updated: "2026-01-01" }, CTX);
+		expect(p.info).toBe("");
+		expect(p.warnings).toEqual([]);
+	});
+
+	it("degrades a non-string value to empty plus a warning (NFR-8)", () => {
+		const p = normalizePrompt({ title: "t", info: ["a", "b"] }, CTX);
+		expect(p.info).toBe("");
+		expect(p.warnings).toContain("invalid info: expected string");
+	});
+});
+
 describe("favorite (FR-9.1)", () => {
 	it("parses true and leaves warnings untouched", () => {
 		const p = normalizePrompt({ title: "t", favorite: true }, CTX);
@@ -239,7 +264,7 @@ describe("isValidTypeKeyFormat (issue #46)", () => {
 
 describe("isReservedTypeKeyCollision (issue #46)", () => {
 	it("flags every other field Promptbox reserves", () => {
-		for (const key of ["title", "category", "tags", "quality", "use_case", "visibility", "version", "created", "updated", "favorite", "chain", "excluded_placeholders"]) {
+		for (const key of ["title", "category", "tags", "quality", "use_case", "info", "visibility", "version", "created", "updated", "favorite", "chain", "excluded_placeholders"]) {
 			expect(isReservedTypeKeyCollision(key)).toBe(true);
 		}
 	});

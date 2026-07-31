@@ -11,6 +11,8 @@ export interface Prompt {
 	tags: string[];
 	quality?: number;
 	useCase: string;
+	/** Free-form usage notes: what the placeholders expect, gotchas. Empty when absent. */
+	info: string;
 	visibility: Visibility;
 	version: string;
 	created: string;
@@ -45,6 +47,7 @@ const STATIC_KNOWN_FIELDS = [
 	"tags",
 	"quality",
 	"use_case",
+	"info",
 	"visibility",
 	"version",
 	"created",
@@ -207,6 +210,7 @@ export function normalizePrompt(rawInput: unknown, ctx: NormalizeContext): Promp
 		tags: readTags(raw["tags"], warnings),
 		quality: readQuality(raw["quality"], warnings),
 		useCase: readString(raw, "use_case", "", false, warnings),
+		info: readString(raw, "info", "", false, warnings),
 		visibility,
 		version,
 		created: readDate(raw, "created", ctx.today, warnings),

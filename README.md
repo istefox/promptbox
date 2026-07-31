@@ -16,6 +16,7 @@ A local-first library of AI prompts for Obsidian. Each prompt is a plain Markdow
 - Create and edit prompts from a modal. The frontmatter holds the metadata; the body lives in the note itself, so it opens in the normal Obsidian editor.
 - Tag and category fields suggest values already used in the library, ranked by a local keyword-frequency scorer. The plugin never applies suggestions automatically, it only offers them as chips.
 - The edit modal shows up to 5 related prompts, ranked by shared tags, category, and title or use-case tokens, so duplicate or near-duplicate prompts are easy to spot.
+- An **Info** field holds free-form usage notes: what each placeholder expects, when to reach for the prompt, gotchas. Prompts that have one get an info button on their card, which opens the notes read-only.
 
 ### Copying and reuse
 
@@ -23,6 +24,7 @@ A local-first library of AI prompts for Obsidian. Each prompt is a plain Markdow
 - Context variables resolve automatically at copy time: `{{@selection}}` inserts the current editor selection, `{{@title}}` and `{{@date}}` pull from the active note, and `{{@clipboard}}` reads the system clipboard.
 - A placeholder insertion palette (the "Insert placeholder" command, inline `{{` autocomplete while typing, and a button in the create/edit modal) lists context variables, names already used elsewhere in the library, and the raw syntax templates, so nothing needs to be memorized.
 - Vault transclusion: a `[[wikilink]]` inside a prompt body resolves to the linked note's content at copy time, one level deep. The resolver leaves heading (`#`) and block (`^`) references unresolved by design.
+- The prompt's Info notes appear above the fields in the variable fill-in form, so placeholder guidance is there at the moment it is needed — from the library, the quick picker, and the launcher URI alike.
 - Variable profiles: save a named set of placeholder values from the fill-in form and reapply it later from a dropdown, useful for prompts that are copied often with the same inputs.
 
 ### Quick access outside the library
